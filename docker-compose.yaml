@@ -1,0 +1,32 @@
+
+services:
+  app:
+    build: .
+    container_name: cats-vs-dogs-app
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MONGO_URI: mongodb://mongo:27017/catsdb
+    depends_on:
+      mongo:
+        condition: service_started
+    networks:
+      - cats-network
+
+  mongo:
+    image: mongo:7
+    container_name: cats-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - cats-network
+
+volumes:
+  mongo-data:
+
+networks:
+  cats-network:
+    driver: bridge
