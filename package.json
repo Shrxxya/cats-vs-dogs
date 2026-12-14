@@ -1,0 +1,13 @@
+{
+  "name": "cats-vs-dogs",
+  "version": "1.0.0",
+  "description": "Cats vs Dogs web application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cats vs Dogs</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 40px;
+        }
+        button {
+            padding: 15px 25px;
+            margin: 15px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cats vs Dogs [2547154]</h1>
+    <h2>Which one do you like?</h2>
+
+    <button onclick="vote('Cats')">Cats</button>
+    <button onclick="vote('Dogs')">Dogs</button>
+
+    <h2 id="result">Cast your vote! Meow vs Bow-wow</h2>
+
+    <script>
+        function vote(animal) {
+            document.getElementById("result").innerText =
+                "You selected " + animal + "!";
+        }
+    </script>
+</body>
+</html>
