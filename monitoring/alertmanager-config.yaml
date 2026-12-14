@@ -1,0 +1,32 @@
+
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: AlertmanagerConfig
+metadata:
+  name: cats-vs-dogs-alertmanager
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  route:
+    receiver: operations-team
+    groupBy:
+      - alertname
+    groupWait: 30s
+    groupInterval: 5m
+    repeatInterval: 1h
+    matchers:
+      - name: namespace
+        value: default
+        matchType: "="
+
+  receivers:
+    - name: operations-team
+      emailConfigs:
+        - to: "YOUR_OPERATIONS_EMAIL@gmail.com"
+          from: "YOUR_GMAIL@gmail.com"
+          smarthost: smtp.gmail.com:587
+          authUsername: "YOUR_GMAIL@gmail.com"
+          authPassword:
+            name: smtp-credentials
+            key: password
+          requireTLS: true

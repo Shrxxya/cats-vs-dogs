@@ -1,0 +1,12 @@
+
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 30s
+    evaluationInterval: 30s
+    retention: 7d
+
+grafana:
+  enabled: true
+
+alertmanager:
+  enabled: true

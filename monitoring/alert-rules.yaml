@@ -1,0 +1,30 @@
+
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cats-vs-dogs-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: cats-vs-dogs.rules
+      rules:
+
+        - alert: CatsVsDogsUnavailable
+          expr: kube_deployment_status_replicas_available{namespace="default",deployment="cats-vs-dogs"} < 1
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: Cats vs Dogs application unavailable
+            description: No Cats vs Dogs application replicas are available.
+
+        - alert: CatsVsDogsReplicasLow
+          expr: kube_deployment_status_replicas_available{namespace="default",deployment="cats-vs-dogs"} < 2
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: Cats vs Dogs replica count is low
+            description: Fewer than two application replicas are available.
